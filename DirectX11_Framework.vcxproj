@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  共通のビルド設定（C++20、/W4、/utf-8、Unicode など）は Directory.Build.props にある。
+  ここには LanguageStandard、WarningLevel、SDLCheck、ConformanceMode、CharacterSet を書かない（書くとこちらが優先される）。
+-->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\Engine\Core\Application.cpp" />
+    <ClCompile Include="Source\Engine\Core\ScreenshotFiles.cpp" />
+    <ClCompile Include="Source\Engine\Core\StandardRenderPasses.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\GraphicsDevice.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Shader.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\ShaderCompiler.cpp" />
+    <ClCompile Include="Source\Engine\Platform\Input.cpp" />
+    <ClCompile Include="Source\Engine\Platform\Time.cpp" />
+    <ClCompile Include="Source\Engine\Platform\Window.cpp" />
+    <ClCompile Include="Source\Engine\Platform\Audio\AudioPlayback.cpp" />
+    <ClCompile Include="Source\Engine\Platform\Audio\AudioSystem.cpp" />
+    <ClCompile Include="Source\Engine\Platform\Audio\SpatialAudio.cpp" />
+    <ClCompile Include="Source\Engine\Platform\Audio\WavParser.cpp" />
+    <ClCompile Include="Source\Engine\Render\RenderSystem.cpp" />
+    <ClCompile Include="Source\Engine\Utility\Logger.cpp" />
+    <ClCompile Include="Source\Engine\Utility\Math\Ease.cpp" />
+    <ClCompile Include="Source\Engine\Utility\Math\EulerAngles.cpp" />
+    <ClCompile Include="Source\Engine\Utility\Math\Ray.cpp" />
+    <ClCompile Include="Source\Engine\Utility\Math\ScreenProjection.cpp" />
+    <ClCompile Include="Source\Game\GameMain.cpp" />
+    <ClCompile Include="Source\Main.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Material.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Mesh.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\MeshPrimitives.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\OutlineNormals.cpp" />
+    <ClCompile Include="Source\Engine\Render\OpaquePass.cpp" />
+    <ClCompile Include="Source\Engine\Render\RenderQueue.cpp" />
+    <ClCompile Include="Source\Engine\Scene\GameObject.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Transform.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Component.cpp" />
+    <ClCompile Include="Source\Engine\Scene\ComponentTypeId.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Coroutine.cpp" />
+    <ClCompile Include="Source\Engine\Scene\CoroutineRunner.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\MeshRenderer.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\ParticleEmitter.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\SkyComponent.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\UiImage.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\UiText.cpp" />
+    <ClCompile Include="Source\Game\Components\Spinner.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Scene.cpp" />
+    <ClCompile Include="Source\Engine\Scene\SceneManager.cpp" />
+    <ClCompile Include="Source\Engine\Scene\World.cpp" />
+    <ClCompile Include="Source\Engine\Scene\UiLayout.cpp" />
+    <ClCompile Include="Source\Engine\Scene\UiTextLayout.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\CameraComponent.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\LightComponent.cpp" />
+    <ClCompile Include="Source\Game\Scenes\DemoScene.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\Rigidbody.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Physics\PhysicsSystem.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\Collider.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Physics\ContactTable.cpp" />
+    <ClCompile Include="Source\Game\Components\TriggerIndicator.cpp" />
+    <ClCompile Include="Source\Game\Components\UiToggleButton.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Physics\CollisionShape.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Physics\CollisionContact.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Physics\ContactSolver.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Physics\PhysicsQuery.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Physics\ShapeRaycast.cpp" />
+    <ClCompile Include="Source\Engine\Render\DebugDraw.cpp" />
+    <ClCompile Include="Source\Engine\Render\DebugLinePass.cpp" />
+    <ClCompile Include="Source\ThirdParty\imgui\imgui.cpp" />
+    <ClCompile Include="Source\ThirdParty\imgui\imgui_demo.cpp" />
+    <ClCompile Include="Source\ThirdParty\imgui\imgui_draw.cpp" />
+    <ClCompile Include="Source\ThirdParty\imgui\imgui_tables.cpp" />
+    <ClCompile Include="Source\ThirdParty\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="Source\ThirdParty\imgui\imgui_impl_win32.cpp" />
+    <ClCompile Include="Source\ThirdParty\imgui\imgui_impl_dx11.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\AABBTree\AABBTreeBuilder.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Compute\ComputeSystem.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\Color.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\Factory.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\IssueReporting.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\JobSystemSingleThreaded.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\JobSystemThreadPool.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\JobSystemWithBarrier.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\LinearCurve.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\Memory.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\Profiler.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\RTTI.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\Semaphore.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\StringTools.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Core\TickCounter.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Geometry\ConvexHullBuilder.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Geometry\ConvexHullBuilder2D.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Geometry\Indexify.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Geometry\OrientedBox.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Math\Vec3.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\ObjectStream\SerializableObject.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Body\Body.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Body\BodyCreationSettings.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Body\BodyInterface.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Body\BodyManager.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Body\MassProperties.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Body\MotionProperties.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Character\Character.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Character\CharacterBase.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Character\CharacterVirtual.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\BroadPhase\BroadPhase.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\BroadPhase\BroadPhaseBruteForce.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\BroadPhase\BroadPhaseQuadTree.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\BroadPhase\QuadTree.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\CastConvexVsTriangles.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\CastSphereVsTriangles.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\CollideConvexVsTriangles.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\CollideSphereVsTriangles.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\CollisionDispatch.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\CollisionGroup.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\EstimateCollisionResponse.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\GroupFilter.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\GroupFilterTable.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\ManifoldBetweenTwoFaces.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\NarrowPhaseQuery.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\NarrowPhaseStats.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\PhysicsMaterial.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\PhysicsMaterialSimple.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\BoxShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\CapsuleShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\CompoundShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\ConvexHullShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\ConvexShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\CylinderShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\DecoratedShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\EmptyShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\HeightFieldShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\MeshShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\MutableCompoundShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\OffsetCenterOfMassShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\PlaneShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\RotatedTranslatedShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\ScaledShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\Shape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\SphereShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\StaticCompoundShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\TaperedCapsuleShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\TaperedCylinderShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\Shape\TriangleShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Collision\TransformedShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\ConeConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\Constraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\ConstraintManager.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\ContactConstraintManager.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\DistanceConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\FixedConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\GearConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\HingeConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\MotorSettings.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\PathConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\PathConstraintPath.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\PathConstraintPathHermite.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\PointConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\PulleyConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\RackAndPinionConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\SixDOFConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\SliderConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\SpringSettings.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\SwingTwistConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Constraints\TwoBodyConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\DeterminismLog.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Hair\Hair.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Hair\HairSettings.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Hair\HairShaders.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Hair\RegisterHair.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\IslandBuilder.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\LargeIslandSplitter.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\PhysicsScene.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\PhysicsSystem.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\PhysicsUpdateContext.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Ragdoll\Ragdoll.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\SoftBody\SoftBodyCreationSettings.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\SoftBody\SoftBodyMotionProperties.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\SoftBody\SoftBodyShape.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\SoftBody\SoftBodySharedSettings.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\StateRecorderImpl.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\MotorcycleController.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\TrackedVehicleController.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\VehicleAntiRollBar.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\VehicleCollisionTester.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\VehicleConstraint.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\VehicleController.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\VehicleDifferential.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\VehicleEngine.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\VehicleTrack.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\VehicleTransmission.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\Wheel.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Physics\Vehicle\WheeledVehicleController.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\RegisterTypes.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Renderer\DebugRenderer.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Renderer\DebugRendererPlayback.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Renderer\DebugRendererRecorder.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Renderer\DebugRendererSimple.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Skeleton\SkeletalAnimation.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Skeleton\Skeleton.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Skeleton\SkeletonMapper.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\Skeleton\SkeletonPose.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\TriangleSplitter\TriangleSplitter.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\TriangleSplitter\TriangleSplitterBinning.cpp" />
+    <ClCompile Include="Source\ThirdParty\JoltPhysics\Jolt\TriangleSplitter\TriangleSplitterMean.cpp" />
+    <ClCompile Include="Source\Engine\DebugTools\DebugImGuiSystem.cpp" />
+    <ClCompile Include="Source\Engine\DebugTools\ImGuiPass.cpp" />
+    <ClCompile Include="Source\Engine\DebugTools\SceneDebugPanel.cpp" />
+    <ClCompile Include="Source\Engine\DebugTools\ImGuiDebugGui.cpp" />
+    <ClCompile Include="Source\Engine\DebugTools\CodeCommentDebugGui.cpp" />
+    <ClCompile Include="Source\Engine\DebugTools\TransformGizmo.cpp" />
+    <ClCompile Include="Source\Engine\DebugTools\AssetDebugPanel.cpp" />
+    <ClCompile Include="Source\Engine\Utility\CodeLiteral.cpp" />
+    <ClCompile Include="Source\Engine\Platform\ComApartment.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Texture.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Font.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Resources\ImageLoader.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Resources\ImageWriter.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Resources\FontFace.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Resources\FontLoader.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Resources\SignedDistanceField.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Resources\AssetManager.cpp" />
+    <ClCompile Include="Source\Engine\Utility\FileRead.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Resources\ObjParser.cpp" />
+    <ClCompile Include="Source\Engine\Utility\StringConvert.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Model.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\StateCache.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\RenderTarget.cpp" />
+    <ClCompile Include="Source\Engine\Render\RenderItemDrawer.cpp" />
+    <ClCompile Include="Source\Engine\Render\TransparentPass.cpp" />
+    <ClCompile Include="Source\Engine\Render\OutlinePass.cpp" />
+    <ClCompile Include="Source\Engine\Render\ParticlePass.cpp" />
+    <ClCompile Include="Source\Engine\Render\ShadowPass.cpp" />
+    <ClCompile Include="Source\Engine\Render\ShadowCascadeFitting.cpp" />
+    <ClCompile Include="Source\Engine\Render\SceneTargetPass.cpp" />
+    <ClCompile Include="Source\Engine\Render\PostEffectPass.cpp" />
+    <ClCompile Include="Source\Engine\Render\SkyPass.cpp" />
+    <ClCompile Include="Source\Engine\Render\SpritePass.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Resources\PmxParser.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\ModelSkeleton.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\ModelPose.cpp" />
+    <ClCompile Include="Source\Engine\Render\SkinnedDrawBindings.cpp" />
+    <ClCompile Include="Source\Engine\Render\SkinPaletteBuffer.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\Animator.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\AudioListener.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\AudioSource.cpp" />
+    <ClCompile Include="Source\Game\Components\BoneSwing.cpp" />
+    <ClCompile Include="Source\Game\Components\HopSequence.cpp" />
+    <ClCompile Include="Source\Game\Components\MotionSwitcher.cpp" />
+    <ClCompile Include="Source\Game\Components\MouseRayProbe.cpp" />
+    <ClCompile Include="Source\Game\Components\CharacterPoser.cpp" />
+    <ClCompile Include="Source\Game\Components\FlickerLight.cpp" />
+    <ClCompile Include="Source\Game\Components\ShapeDropper.cpp" />
+    <ClCompile Include="Source\Game\Components\ShowcaseCaption.cpp" />
+    <ClCompile Include="Source\Game\Components\UiHoverHighlight.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\CharacterShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\ExpressionShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\LightingShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\ParticleShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\PhysicsShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\PostEffectShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\ShadowShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\ShapeShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\ShowcaseResources.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\ShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\ShowcaseSwitcher.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\SkyShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\ToonShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\TransparencyShowcaseScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\Showcase\UiShowcaseScene.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Resources\VmdParser.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\MotionClip.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\MotionBinding.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\MotionMorphBinding.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\ModelMorphs.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\ModelMorphState.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\ModelPhysics.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\ModelPhysicsRuntime.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\Animation\ModelPhysicsWorld.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\MorphOffsetStream.cpp" />
+    <ClCompile Include="Source\Engine\Scene\Components\SceneViewCameraController.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\Engine\Core\Application.h" />
+    <ClInclude Include="Source\Engine\Core\ApplicationSettings.h" />
+    <ClInclude Include="Source\Engine\Core\IGame.h" />
+    <ClInclude Include="Source\Engine\Core\ScreenshotFiles.h" />
+    <ClInclude Include="Source\Engine\Core\StandardRenderPasses.h" />
+    <ClInclude Include="Source\Engine\Graphics\GpuMarkerScope.h" />
+    <ClInclude Include="Source\Engine\Graphics\GraphicsDevice.h" />
+    <ClInclude Include="Source\Engine\Graphics\Shader.h" />
+    <ClInclude Include="Source\Engine\Graphics\ShaderCompiler.h" />
+    <ClInclude Include="Source\Engine\Platform\Input.h" />
+    <ClInclude Include="Source\Engine\Platform\Time.h" />
+    <ClInclude Include="Source\Engine\Platform\Window.h" />
+    <ClInclude Include="Source\Engine\Platform\Audio\AudioBus.h" />
+    <ClInclude Include="Source\Engine\Platform\Audio\AudioPlayback.h" />
+    <ClInclude Include="Source\Engine\Platform\Audio\AudioSystem.h" />
+    <ClInclude Include="Source\Engine\Platform\Audio\SoundClip.h" />
+    <ClInclude Include="Source\Engine\Platform\Audio\SpatialAudio.h" />
+    <ClInclude Include="Source\Engine\Platform\Audio\WavParser.h" />
+    <ClInclude Include="Source\Engine\Render\IRenderPass.h" />
+    <ClInclude Include="Source\Engine\Render\RenderSystem.h" />
+    <ClInclude Include="Source\Engine\Utility\Assert.h" />
+    <ClInclude Include="Source\Engine\Utility\Logger.h" />
+    <ClInclude Include="Source\Engine\Utility\StringConvert.h" />
+    <ClInclude Include="Source\Engine\Graphics\ConstantBuffer.h" />
+    <ClInclude Include="Source\Engine\Graphics\Material.h" />
+    <ClInclude Include="Source\Engine\Graphics\Mesh.h" />
+    <ClInclude Include="Source\Engine\Graphics\MeshPrimitives.h" />
+    <ClInclude Include="Source\Engine\Graphics\OutlineNormals.h" />
+    <ClInclude Include="Source\Engine\Graphics\VertexTypes.h" />
+    <ClInclude Include="Source\Engine\Render\OpaquePass.h" />
+    <ClInclude Include="Source\Engine\Render\RenderFrame.h" />
+    <ClInclude Include="Source\Engine\Render\RenderItem.h" />
+    <ClInclude Include="Source\Engine\Render\RenderQueue.h" />
+    <ClInclude Include="Source\Engine\Render\ShaderConstants.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\Ease.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\EulerAngles.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\FiniteChecks.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\MathConstants.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\Matrix.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\Quaternion.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\Ray.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\ScreenProjection.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\Vector2.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\Vector3.h" />
+    <ClInclude Include="Source\Engine\Utility\Math\Vector4.h" />
+    <ClInclude Include="Source\Game\GameMain.h" />
+    <ClInclude Include="Source\Engine\Scene\GameObject.h" />
+    <ClInclude Include="Source\Engine\Scene\Transform.h" />
+    <ClInclude Include="Source\Engine\Utility\TagSet.h" />
+    <ClInclude Include="Source\Engine\Scene\Component.h" />
+    <ClInclude Include="Source\Engine\Scene\ComponentTypeId.h" />
+    <ClInclude Include="Source\Engine\Scene\Coroutine.h" />
+    <ClInclude Include="Source\Engine\Scene\CoroutineRunner.h" />
+    <ClInclude Include="Source\Engine\Scene\Tween.h" />
+    <ClInclude Include="Source\Engine\Scene\IRenderable.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\MeshRenderer.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\ParticleEmitter.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\SkyComponent.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\UiImage.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\UiText.h" />
+    <ClInclude Include="Source\Game\Components\Spinner.h" />
+    <ClInclude Include="Source\Engine\Scene\Scene.h" />
+    <ClInclude Include="Source\Engine\Scene\SceneManager.h" />
+    <ClInclude Include="Source\Engine\Scene\World.h" />
+    <ClInclude Include="Source\Engine\Scene\UiLayout.h" />
+    <ClInclude Include="Source\Engine\Scene\UiTextLayout.h" />
+    <ClInclude Include="Source\Engine\Scene\EngineServices.h" />
+    <ClInclude Include="Source\Engine\Scene\GameObjectHandle.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\CameraComponent.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\LightComponent.h" />
+    <ClInclude Include="Source\Game\Scenes\DemoScene.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\Rigidbody.h" />
+    <ClInclude Include="Source\Engine\Scene\Physics\PhysicsSystem.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\Collider.h" />
+    <ClInclude Include="Source\Engine\Scene\Physics\CollisionInfo.h" />
+    <ClInclude Include="Source\Engine\Scene\Physics\ContactTable.h" />
+    <ClInclude Include="Source\Game\Components\TriggerIndicator.h" />
+    <ClInclude Include="Source\Game\Components\UiToggleButton.h" />
+    <ClInclude Include="Source\Engine\Scene\Physics\CollisionShape.h" />
+    <ClInclude Include="Source\Engine\Scene\Physics\CollisionContact.h" />
+    <ClInclude Include="Source\Engine\Scene\Physics\ContactSolver.h" />
+    <ClInclude Include="Source\Engine\Scene\Physics\PhysicsQuery.h" />
+    <ClInclude Include="Source\Engine\Scene\Physics\ShapeRaycast.h" />
+    <ClInclude Include="Source\Engine\Render\DebugDraw.h" />
+    <ClInclude Include="Source\Engine\Render\DebugLinePass.h" />
+    <ClInclude Include="Source\ThirdParty\imgui\imconfig.h" />
+    <ClInclude Include="Source\ThirdParty\imgui\imgui.h" />
+    <ClInclude Include="Source\ThirdParty\imgui\imgui_internal.h" />
+    <ClInclude Include="Source\ThirdParty\imgui\imstb_rectpack.h" />
+    <ClInclude Include="Source\ThirdParty\imgui\imstb_textedit.h" />
+    <ClInclude Include="Source\ThirdParty\imgui\imstb_truetype.h" />
+    <ClInclude Include="Source\ThirdParty\imgui\imgui_impl_win32.h" />
+    <ClInclude Include="Source\ThirdParty\imgui\imgui_impl_dx11.h" />
+    <ClInclude Include="Source\Engine\DebugTools\DebugImGuiSystem.h" />
+    <ClInclude Include="Source\Engine\DebugTools\ImGuiPass.h" />
+    <ClInclude Include="Source\Engine\Utility\DebugLanguage.h" />
+    <ClInclude Include="Source\Engine\DebugTools\SceneDebugPanel.h" />
+    <ClInclude Include="Source\Engine\DebugTools\ImGuiDebugGui.h" />
+    <ClInclude Include="Source\Engine\DebugTools\CodeCommentDebugGui.h" />
+    <ClInclude Include="Source\Engine\DebugTools\TransformGizmo.h" />
+    <ClInclude Include="Source\Engine\DebugTools\AssetDebugPanel.h" />
+    <ClInclude Include="Source\Engine\Scene\IDebugGui.h" />
+    <ClInclude Include="Source\Engine\Scene\DebugCode.h" />
+    <ClInclude Include="Source\Engine\Utility\CodeLiteral.h" />
+    <ClInclude Include="Source\Engine\Platform\ComApartment.h" />
+    <ClInclude Include="Source\Engine\Graphics\Texture.h" />
+    <ClInclude Include="Source\Engine\Graphics\Font.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\ImageData.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\ImageLoader.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\ImageWriter.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\FontFace.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\FontLoader.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\FontTypes.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\SignedDistanceField.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\AssetManager.h" />
+    <ClInclude Include="Source\Engine\Utility\FileRead.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\ObjParser.h" />
+    <ClInclude Include="Source\Engine\Graphics\Model.h" />
+    <ClInclude Include="Source\Engine\Graphics\StateCache.h" />
+    <ClInclude Include="Source\Engine\Graphics\RenderTarget.h" />
+    <ClInclude Include="Source\Engine\Render\RenderItemDrawer.h" />
+    <ClInclude Include="Source\Engine\Render\TransparentPass.h" />
+    <ClInclude Include="Source\Engine\Render\OutlinePass.h" />
+    <ClInclude Include="Source\Engine\Render\ParticleItem.h" />
+    <ClInclude Include="Source\Engine\Render\ParticlePass.h" />
+    <ClInclude Include="Source\Engine\Render\ShadowPass.h" />
+    <ClInclude Include="Source\Engine\Render\ShadowCascadeFitting.h" />
+    <ClInclude Include="Source\Engine\Render\SceneTargetPass.h" />
+    <ClInclude Include="Source\Engine\Render\PostEffectPass.h" />
+    <ClInclude Include="Source\Engine\Render\SkyPass.h" />
+    <ClInclude Include="Source\Engine\Render\SpriteItem.h" />
+    <ClInclude Include="Source\Engine\Render\SpritePass.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\PmxParser.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\ModelSkeleton.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\ModelPose.h" />
+    <ClInclude Include="Source\Engine\Render\SkinnedDrawBindings.h" />
+    <ClInclude Include="Source\Engine\Render\SkinPaletteBuffer.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\Animator.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\AudioListener.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\AudioSource.h" />
+    <ClInclude Include="Source\Game\Components\BoneSwing.h" />
+    <ClInclude Include="Source\Game\Components\HopSequence.h" />
+    <ClInclude Include="Source\Game\Components\MotionSwitcher.h" />
+    <ClInclude Include="Source\Game\Components\MouseRayProbe.h" />
+    <ClInclude Include="Source\Game\Components\CharacterPoser.h" />
+    <ClInclude Include="Source\Game\Components\FlickerLight.h" />
+    <ClInclude Include="Source\Game\Components\ShapeDropper.h" />
+    <ClInclude Include="Source\Game\Components\ShowcaseCaption.h" />
+    <ClInclude Include="Source\Game\Components\UiHoverHighlight.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\CharacterShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\ExpressionShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\LightingShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\ParticleShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\PhysicsShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\PostEffectShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\ShadowShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\ShapeShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\ShowcaseResources.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\ShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\ShowcaseSwitcher.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\SkyShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\ToonShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\TransparencyShowcaseScene.h" />
+    <ClInclude Include="Source\Game\Scenes\Showcase\UiShowcaseScene.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\MmdCoordinates.h" />
+    <ClInclude Include="Source\Engine\Graphics\Resources\VmdParser.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\MotionClip.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\MotionBinding.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\MotionMorphBinding.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\ModelMorphs.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\ModelMorphState.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\ModelPhysics.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\ModelPhysicsRuntime.h" />
+    <ClInclude Include="Source\Engine\Graphics\Animation\ModelPhysicsWorld.h" />
+    <ClInclude Include="Source\Engine\Graphics\MorphOffsetStream.h" />
+    <ClInclude Include="Source\Engine\Scene\Components\SceneViewCameraController.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="EngineAssets\Shaders\LitPS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\LitVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\DebugLinePS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\DebugLineVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\ToonPS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\OutlineVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\OutlinePS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\LitSkinnedVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\OutlineSkinnedVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\ParticlePS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\ParticleVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\ShadowVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\ShadowCutoutPS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\ShadowSkinnedVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\FullScreenVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\BloomPrefilterPS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\BloomDownsamplePS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\BloomUpsamplePS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\PostEffectCompositePS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\FxaaPS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\SkyPS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\SkyVS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\SpritePS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\SpriteTextPS.hlsl" />
+    <FxCompile Include="EngineAssets\Shaders\SpriteVS.hlsl" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="EngineAssets\Shaders\Common.hlsli" />
+    <None Include="EngineAssets\Shaders\Emission.hlsli" />
+    <None Include="EngineAssets\Shaders\Highlight.hlsli" />
+    <None Include="EngineAssets\Shaders\PunctualLights.hlsli" />
+    <None Include="EngineAssets\Shaders\ModelVertex.hlsli" />
+    <None Include="EngineAssets\Shaders\Skinning.hlsli" />
+    <None Include="EngineAssets\Shaders\Shadow.hlsli" />
+    <None Include="EngineAssets\Shaders\ShadowVertex.hlsli" />
+    <None Include="EngineAssets\Shaders\FullScreen.hlsli" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{6F2B8C1E-4D3A-4E5B-9C7D-2A1F0E8B3C45}</ProjectGuid>
+    <RootNamespace>DirectX11Framework</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="Shared">
+    <Import Project="External\Hub\Engine\Math\Math.vcxitems" Label="Shared" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <FxCompile>
+      <ShaderModel>5.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <!-- Engine が要求するシェーダーは、実行ファイルの隣の EngineAssets/Shaders に出す -->
+      <ObjectFileOutput>$(OutDir)EngineAssets\Shaders\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

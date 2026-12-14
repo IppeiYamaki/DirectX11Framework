@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  .vcxproj の項目を読んだ後に効かせる設定。Visual Studio が .vcxproj を書き直しても壊れないように、ここに書く。
+-->
+<Project>
+  <!-- シェーダーの種類とシェーダーモデルは、ファイル名の接尾辞から決める（DX11-HLSL-001、DX11-HLSL-015）。
+       .vcxproj の項目ごとに ShaderType を書かなくてよい -->
+  <ItemGroup>
+    <FxCompile Update="**\*VS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <ShaderModel>5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Update="**\*PS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>5.0</ShaderModel>
+    </FxCompile>
+  </ItemGroup>
+
+  <!-- 外部のライブラリのコードは直さないので、警告を出さない（CPP-BLD-002、FW-LIB-001）。私たちのコードは /W4 のまま -->
+  <ItemGroup>
+    <ClCompile Update="Source\ThirdParty\**\*.cpp">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+    </ClCompile>
+    <!-- ImGui はデバッグ機能にだけ使うので、EngineDebugTools が true の構成でだけビルドする（FW-DBG-001） -->
+    <ClCompile Update="Source\ThirdParty\imgui\*.cpp">
+      <ExcludedFromBuild Condition="'$(EngineDebugTools)' != 'true'">true</ExcludedFromBuild>
+    </ClCompile>
+    <!-- Jolt Physics の .obj は、1 つのフォルダ（$(IntDir)ThirdParty\JoltPhysics\）にまとめる。IntDir は平らなので、そのままだと
+         Jolt の Physics\PhysicsSystem.cpp と私たちの Scene\Physics\PhysicsSystem.cpp の .obj がぶつかる（Jolt の .cpp どうしに同じ名前は無い）。
+         Jolt のフォルダごとに分けないのは、CL のタスクが ObjectFileName の値ごとに分けて呼ばれ、/MP がその中でしか並ばないため。
+         Jolt の .cpp だけ並べてコンパイルする（/MP4）。4 にするのは、ビルドを 2 つ同時に回したときのメモリ不足（C1060）を避けるため -->
+    <ClCompile Update="Source\ThirdParty\JoltPhysics\**\*.cpp">
+      <ObjectFileName>$(IntDir)ThirdParty\JoltPhysics\</ObjectFileName>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ProcessorNumber>4</ProcessorNumber>
+    </ClCompile>
+    <!-- Debug 構成でも、Jolt の .cpp だけは最適化する（/O2）。最適化しない Jolt では、揺れものの物理が、剛体 306、ジョイント 333 の手元のモデルで
+         60 Hz の 1 フレーム（1/120 秒の刻み 2 回）に約 72 ms（解きの反復が Jolt の既定（速度 10 回、位置 2 回）のときに測った値。反復を増やした形では、さらにかかる）かかり
+         （最適化すると、反復を増やした形で約 11 ms。どちらもポーズの計算を含む）、Debug 構成で動かすと絵がかくつくため。
+         /O2 は /RTC1（実行時の確かめ）と /ZI（エディット コンティニュ）と一緒に使えないので、この項目だけ実行時の確かめを外し、デバッグ情報を /Zi にする（Just My Code の呼び出しも外す）。
+         ランタイムの選び（/MDd）と定義（_DEBUG、JPH_ENABLE_ASSERTS など）は変えない（_ITERATOR_DEBUG_LEVEL と型の形を、私たちの .cpp とそろえたままにする） -->
+    <ClCompile Update="Source\ThirdParty\JoltPhysics\**\*.cpp" Condition="'$(Configuration)' == 'Debug'">
+      <Optimization>MaxSpeed</Optimization>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <SupportJustMyCode>false</SupportJustMyCode>
+    </ClCompile>
+  </ItemGroup>
+
+  <!-- Game の資産（Assets/ の下）を、実行ファイルの隣の Assets/ に、フォルダの形のまま写す（AssetManager が読む）。
+       資産を足しても .vcxproj を直さなくてよい。写すのは変わったファイルだけ（CopyFileToFolders の記録で決まる）。
+       説明の *.md は写さない。Assets/ から消したファイルは、出力のフォルダに残る（リビルドでも消えない） -->
+  <ItemGroup>
+    <CopyFileToFolders Include="$(MSBuildThisFileDirectory)Assets\**\*" Exclude="$(MSBuildThisFileDirectory)Assets\**\*.md">
+      <DestinationFolders>$(OutDir)Assets\%(RecursiveDir)</DestinationFolders>
+      <Visible>false</Visible>
+    </CopyFileToFolders>
+  </ItemGroup>
+
+  <!-- .vcxproj に文字セットの指定が書き込まれると Directory.Build.props の Unicode が効かなくなるので、ビルドを止めて知らせる -->
+  <Target Name="CheckFrameworkBuildSettings" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(CharacterSet)' != 'Unicode'"
+           Text="CharacterSet が '$(CharacterSet)' になっている。.vcxproj から &lt;CharacterSet&gt; の行を消す（Directory.Build.props で Unicode にしている。PLT-WIN-005）。" />
+  </Target>
+</Project>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DirectX11_Framework の全プロジェクトに共通するビルド設定。
+  .vcxproj に同じ設定を書くと、そちらが優先されてここが効かなくなるので、.vcxproj には書かない。
+  根拠: CPP-BLD-001（C++20・準拠モード・SDL）、CPP-BLD-002（/W4、CI では /WX）、CPP-BLD-003（/utf-8）、
+        PLT-WIN-004（NOMINMAX）、PLT-WIN-005（Unicode）、CPP-ERR-005 と FW-DBG-001（ENGINE_DEBUG_TOOLS）
+-->
+<Project>
+  <PropertyGroup Label="Configuration">
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- ビルドの出力はリポジトリの Build/ に集める（.gitignore で除外） -->
+    <OutDir>$(MSBuildThisFileDirectory)Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)Build\Intermediate\$(MSBuildProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <SDLCheck>true</SDLCheck>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError Condition="'$(CI)' == 'true'">true</TreatWarningAsError>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- include はソースのルート（Source/）を起点にする（CPP-HDR-003） -->
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- Jolt Physics（Source/ThirdParty/JoltPhysics/）の include の起点と定義。Jolt のファイルは直さず、設定はここで変える（FW-LIB-001）。
+       JPH_ の定義は型の形を変えるので、Jolt の .cpp と Jolt を include する私たちの .cpp でそろうように、全部の .cpp に付ける
+       （食い違うと、リンクの誤りか起動時の止まりになる。Jolt の VerifyJoltVersionID も、この定義の食い違いを見る）。
+       include の起点: Jolt は自分のヘッダーを <Jolt/...> で include する。私たちのコードは Source/ から "ThirdParty/JoltPhysics/Jolt/Jolt.h" と書く（CPP-HDR-003）。
+       JPH_OBJECT_LAYER_BITS=32: PMX の剛体の 16 のグループと 16 のマスクを、1 つの層の値に詰めるため（Jolt の既定は 16 ビット）。
+       付けない定義: JPH_DEBUG_RENDERER（線は DebugDraw で描く）、JPH_PROFILE_ENABLED、JPH_FLOATING_POINT_EXCEPTIONS_ENABLED、
+       JPH_OBJECT_STREAM（その .cpp は置いていない）、JPH_DOUBLE_PRECISION、JPH_CROSS_PLATFORM_DETERMINISTIC（同じ exe なら、付けなくても毎回同じ結果になる）。
+       CPU の命令の設定（/arch）も足さない（x64 の既定の SSE2 のまま） -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>JPH_OBJECT_LAYER_BITS=32;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MSBuildThisFileDirectory)Source\ThirdParty\JoltPhysics</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- デバッグ機能（ImGui、DebugDraw、OnDebugGui、OnDebugDraw）を組み込むか。Debug 構成だけで true にする（FW-DBG-001）。
+       最適化ありでデバッグ機能を使う構成（Development）を足したら、そこでも true にする。
+       ENGINE_DEBUG_TOOLS の定義と、ImGui をビルドから外すこと（Directory.Build.targets）は、この値だけで決める -->
+  <PropertyGroup>
+    <!-- 構成を指定せずに .vcxproj をビルドすると、ここではまだ空（この後で Microsoft.Cpp.Default.props が Debug にする）なので、空も Debug とみなす -->
+    <EngineDebugTools Condition="'$(Configuration)' == 'Debug' or '$(Configuration)' == ''">true</EngineDebugTools>
+  </PropertyGroup>
+  <!-- IMGUI_DISABLE_OBSOLETE_FUNCTIONS: ImGui の古い API を使わない。ImGuiIO の大きさが変わるので、すべての .cpp で同じにする -->
+  <ItemDefinitionGroup Condition="'$(EngineDebugTools)' == 'true'">
+    <ClCompile>
+      <PreprocessorDefinitions>ENGINE_DEBUG_TOOLS=1;IMGUI_DISABLE_OBSOLETE_FUNCTIONS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <!-- JPH_ENABLE_ASSERTS: Jolt の中のアサートを有効にする。ENGINE_ASSERT が効く構成（Engine/Utility/Assert.h）と同じく、
+       EngineDebugTools が true の構成（Debug）でだけ付ける。型の形を変えるので、上の Jolt の定義と同じく全部の .cpp に付ける -->
+  <ItemDefinitionGroup Condition="'$(EngineDebugTools)' == 'true'">
+    <ClCompile>
+      <PreprocessorDefinitions>JPH_ENABLE_ASSERTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>
